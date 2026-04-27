@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Product Details</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-dark navbar-expand-lg">
+<div class="container-fluid">
+
+<a href="index.html" class="navbar-brand">
+<img src="https://art.pixilart.com/0f85c1dddbbafa7.png" height="100px">
+</a>
+
+<input class="form-control mx-3" placeholder="Search gaming products">
+
+<div class="d-flex ms-auto">
+<a href="cart.html" class="btn btn-warning me-2">Cart</a>
+<a href="login.html" class="btn btn-outline-light">Login</a>
+</div>
+
+
+</div>
+</nav>
+
+<div class="category-bar text-center">
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="about.html">About Us</a>
+</div>
+
+<div class="container mt-3">
+<a href="products.html" class="btn btn-outline-dark">← Back to Products</a>
+</div>
+
+<div class="container mt-5">
+<div class="row">
+
+<div class="col-md-5">
+<img id="productImg" class="w-100">
+</div>
+
+<div class="col-md-4">
+<h3 id="productName"></h3>
+<p class="price" id="productPrice"></p>
+
+<p><b>EMI</b> starts at ₹<span id="emi"></span>/month</p>
+<p class="text-success">In Stock</p>
+
+<p id="productDesc"></p>
+
+<h5>Specifications</h5>
+<ul id="specs"></ul>
+
+</div>
+
+<div class="col-md-3">
+<div class="card p-3">
+
+<h4 class="price" id="sidePrice"></h4>
+
+<p><b>FREE Delivery</b></p>
+<p>Deliver to <b>Tamil Nadu</b></p>
+
+<p class="text-success">In Stock</p>
+
+<button class="btn btn-warning w-100 mb-2">Add to Cart</button>
+<button class="btn btn-dark w-100">Buy Now</button>
+
+</div>
+</div>
+
+</div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+const name = params.get("name");
+const price = params.get("price");
+const img = params.get("img");
+
+document.getElementById("productName").innerText = name;
+document.getElementById("productPrice").innerText = "₹" + price;
+document.getElementById("sidePrice").innerText = "₹" + price;
+document.getElementById("productImg").src = img;
+
+document.getElementById("emi").innerText = Math.round(price/20);
+
+const lowerName = name.toLowerCase();
+
+if(lowerName.includes("mac") || lowerName.includes("laptop")){
+document.getElementById("productDesc").innerText = "High performance laptop for gaming and productivity.";
+document.getElementById("specs").innerHTML = `
+<li>Processor: High-end CPU</li>
+<li>RAM: 16GB</li>
+<li>Storage: SSD</li>
+<li>Graphics: Dedicated GPU</li>`;
+}
+
+else if(lowerName.includes("rtx")){
+document.getElementById("productDesc").innerText = "Powerful GPU for high-end gaming and rendering.";
+document.getElementById("specs").innerHTML = `
+<li>Memory: GDDR6</li>
+<li>Ray Tracing Support</li>
+<li>DLSS Enabled</li>`;
+}
+
+else if(lowerName.includes("playstation") || lowerName.includes("xbox")){
+document.getElementById("productDesc").innerText = "Next-gen gaming console with immersive experience.";
+document.getElementById("specs").innerHTML = `
+<li>Resolution: 4K</li>
+<li>Storage: SSD</li>
+<li>Wireless Controller Included</li>`;
+}
+
+else if(lowerName.includes("monitor")){
+document.getElementById("productDesc").innerText = "High refresh rate gaming monitor for smooth gameplay.";
+document.getElementById("specs").innerHTML = `
+<li>Refresh Rate: High Hz</li>
+<li>Resolution: Full HD / 4K</li>
+<li>Panel Type: IPS/VA</li>`;
+}
+
+else{
+document.getElementById("productDesc").innerText = "High quality gaming accessory.";
+document.getElementById("specs").innerHTML = `
+<li>Durable build</li>
+<li>High performance</li>`;
+}
+</script>
+
+</body>
+</html>
